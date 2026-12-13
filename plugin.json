@@ -1,0 +1,53 @@
+{
+  "id": "io.github.thehalvo.botmonitors",
+  "name": "Bot Monitors",
+  "description": "Shares bot messages sent to a configured account with a team and maintains public monitor channels.",
+  "version": "0.1.0",
+  "min_server_version": "12.1.1",
+  "license": "MIT",
+  "homepage_url": "https://github.com/thehalvo/mattermost-bot-monitors",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/plugin"
+    }
+  },
+  "settings_schema": {
+    "settings": [
+      {
+        "key": "SiteURL",
+        "display_name": "Server URL",
+        "type": "text",
+        "default": "",
+        "help_text": "Required. Must match this Mattermost server URL. Configure before enabling the plugin."
+      },
+      {
+        "key": "TeamName",
+        "display_name": "Team name",
+        "type": "text",
+        "default": "",
+        "help_text": "Required. URL name of the team whose active human members receive access to all monitors, including guests."
+      },
+      {
+        "key": "TargetUsername",
+        "display_name": "Source account",
+        "type": "text",
+        "default": "",
+        "help_text": "Required. Bot messages sent directly to this account are shared with the configured team. Human replies are excluded."
+      },
+      {
+        "key": "GitHubChannel",
+        "display_name": "Existing GitHub channel",
+        "type": "text",
+        "default": "",
+        "help_text": "Optional. Public channel name to reuse for the github bot. Leave empty to create a normal bot monitor."
+      },
+      {
+        "key": "IncludeHistory",
+        "display_name": "Include existing messages",
+        "type": "bool",
+        "default": false,
+        "help_text": "Opt in before first activation to share available past bot messages. Otherwise only messages created after activation are eligible. The starting point persists across restarts."
+      }
+    ]
+  }
+}

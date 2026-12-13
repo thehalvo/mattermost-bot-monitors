@@ -1,0 +1,13 @@
+dist/
+coverage.out
+__pycache__/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+config.local.json
+credentials.json
